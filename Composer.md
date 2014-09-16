@@ -1,0 +1,1 @@
+A partir de la versión 1.0.0.4, SARA gestiona las dependencias y plugins utilizando Composer. 
