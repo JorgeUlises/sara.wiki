@@ -18,7 +18,7 @@ En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio
 1. Creando el formulario
 
 2. Creando un control cuadro de texto en Sara.
-
+<?php
 //-------------Control CuadroTexto-----------------------
 
 $esteCampo = "personaje";
@@ -36,7 +36,7 @@ echo $this->miFormulario->campoCuadroTexto ( $atributos );
 unset ( $atributos );
 
 //-------------Fin Control CuadroTexto-----------------------
-
+?>
 Para este caso el "id" del control es "personaje".
 
 Este campo se observaría en la pagina de la siguiente manera: 
