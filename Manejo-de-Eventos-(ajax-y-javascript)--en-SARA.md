@@ -19,59 +19,58 @@ En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio
 
 2. Creando un control cuadro de texto en Sara.
 
-    `//-------------Control CuadroTexto-----------------------`
+	`//-------------Control CuadroTexto-----------------------`
 
-    `$esteCampo = "personaje";`
+	`$esteCampo = "personaje";`
 
-    `$atributos ["id"] = $esteCampo;`
+  	`$atributos ["id"] = $esteCampo;`
 
-    `$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );`
+	`$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );`
 
-    `$atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );`
+	`$atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );`
 
-    `$atributos ["tabIndex"] = $tab ++;`
+	`$atributos ["tabIndex"] = $tab ++;`
 
-    `$atributos ["obligatorio"] = true;`
+	`$atributos ["obligatorio"] = true;`
 
-    `$atributos ["tamanno"] = "";`
+	`$atributos ["tamanno"] = "";`
 
-    `$atributos ["tipo"] = "";`
+	`$atributos ["tipo"] = "";`
 
-    `$atributos ["estilo"] = "jqueryui";`
+	`$atributos ["estilo"] = "jqueryui";`
 
-    `$atributos ["columnas"] = "1";`
+	`$atributos ["columnas"] = "1";`
 
-    `$atributos ["validar"] = "required";`
+	`$atributos ["validar"] = "required";`
+	`echo $this->miFormulario->campoCuadroTexto ( $atributos );`
 
-    `echo $this->miFormulario->campoCuadroTexto ( $atributos );`
-
-    `unset ( $atributos );`
+	`unset ( $atributos );`
 
 
-    `//-------------Fin Control CuadroTexto-----------------------`
+	`//-------------Fin Control CuadroTexto-----------------------`
 
 Para este caso el "id" del control es "personaje".
 
 Este campo se observaría en la pagina de la siguiente manera: 
 
-image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg [Control Cuadro Texto]
+image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg
 
 
 3. Declarando el evento
 
 La declaración del evento se realiza en el archivo: 
 
-nombreBloque/script/ready.php;  //donde nombre bloque es el bloque en el que se
-                                //se está trabajando;
+	`nombreBloque/script/ready.php;  //donde nombre bloque es el bloque en el que se`
+                                `//se está trabajando;`
 
 Para este ejemplo se utilizará el evento "onchange", el cual ejecutará una acción cuando se realice un "cambio" de estado en el control, que para este ejemplo el cambio de estado es la inserción de caracteres en el campo de texto. 
 
 Una de las formas para asociar un evento a un control es utilizando el "id" del control,
 como se presenta a continuación:
 
-$("#id").Evento asociado(function() {
-		Acción que se lanzara cuando se accione en Evento asociado
-		});>
+	$("#id").Evento asociado(function() {
+			Acción que se lanzara cuando se accione en Evento asociado
+			});>
 
 
 Para el ejemplo:
