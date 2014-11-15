@@ -53,11 +53,12 @@ nombreBloque/script/ready.php;  //donde nombre bloque es el bloque en el que se
 
 Para este ejemplo se utilizará el evento "onchange", el cual ejecutará una acción cuando se realice un "cambio" de estado en el control, que para este ejemplo el cambio de estado es la inserción de caracteres en el campo de texto. 
 
-Una de las formas para asociar un evento a un control es utilizando el "id" del control, como se presenta a continuación:
+Una de las formas para asociar un evento a un control es utilizando el "id" del control,
+// como se presenta a continuación:
 
-$("#<id>").<Evento asociado>(function() {
-		<Acción que se lanzara cuando se accione en Evento asociado>
-		});
+//$("#<id>").<Evento asociado>(function() {
+//		<Acción que se lanzara cuando se accione en Evento asociado>
+//		});
 
 
 Para el ejemplo:
