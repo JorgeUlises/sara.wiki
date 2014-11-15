@@ -162,7 +162,7 @@ El mensaje de alerta permite verificar que se esta ejecutando el evento.
 
 3.El archivo procesarAjax.php esta ubicado dentro de la carpeta funcion del bloque, este tiene como función  procesar las peticiones ajax, en nuestro  ejemplo esta sera la que me permita hacer la consulta de base de datos sobre la tabla 'personajes'. El archivo 'MiScriptAjax.php' enviará los parámetros por medio de tipo de dato Json a través de URL, también se esta capturando el contenido del control 'personaje', que permitirá hacer la consulta de base de Datos, esto ocurre en la lineas de código: 
 
-              $.ajax({
+	$.ajax({
 		url: "<?php echo $estaUrl?>",
 		dataType: "json",
 		data: {
@@ -172,29 +172,29 @@ El mensaje de alerta permite verificar que se esta ejecutando el evento.
 		
 Luego de esto es enviado a través de la URL y es enviado al archivo procesarAjax.php que contiene en siguiente codigo :
 
-<?php
-$conexion = "estructura";
-$esteRecursoDB = $this->miConfigurador->fabricaConexiones->getRecursoDB($conexion);
+	<?php
+	$conexion = "estructura";
+	$esteRecursoDB = 	$this->miConfigurador->fabricaConexiones->getRecursoDB($conexion);
 
-$cadena_sql = $this->sql->cadena_sql("buscarIdentificacion", $_REQUEST['personaje']);
-$registro = $esteRecursoDB->ejecutarAcceso($cadena_sql, "busqueda");
+	$cadena_sql = $this->sql->cadena_sql("buscarIdentificacion", 	$_REQUEST['personaje']);
+	$registro = $esteRecursoDB->ejecutarAcceso($cadena_sql, "busqueda");
 
-if ($registro){
-	$respuesta=json_encode($registro);
-	echo $respuesta;
-}else{
+	if ($registro){
+		$respuesta=json_encode($registro);
+		echo $respuesta;
+		}else{
 	$registro[0]="Personaje no Valido";
 	$respuesta=json_encode($registro);
 	echo $respuesta;
-}
-?>
+	}
+	?>
 
 
 En la primera parte del código se declaran los parámetros de conexión  a la base de datos, obtiene y ejecuta la cadena sql de la consulta. En la segunda parte se crea un condicional de acuerdo al resultado de la base de datos representándola en el tipo de dato json  (json_encode). 
 
 El resultados del archivo 'procesarAjax.php' son enviados y capturados de nuevo por el archivo 'MiScriptAjax.php' que se da por medio del código:  
 
-success: function(data) { 			
+	success: function(data) { 			
 			if(data[0]!="Personaje no Valido"){
 				$("#resultado").val(data[0].identificacion);
 			    }else{
@@ -204,7 +204,7 @@ success: function(data) {
 
 El cual en primera instancia a través success permite capturar los datos enviados que en nuestro caso los capturo con el nombre de data, luego  permitiendo modificar el contenido del control resultado enviando el resultado a este a través de: 
 
-$("#resultado").val(data[0]);
+	$("#resultado").val(data[0]);
 
 El resultado final se muestra continuación:
 
@@ -225,62 +225,45 @@ El tercer ejemplo que vamos a elaborar sera de mayor complejidad, luego que en e
 
 El código de los controles en el tercer ejemplo (recordemos  que el primer control es exactamente al de primer ejemplo) : 
 
-1. Control de selección 
+1. Control de selección.
 
-// -------------Control Lista Desplegable-----------------------
+Código fuente:
 
-$esteCampo = "seleccion";
+	// -------------Control Lista Desplegable-----------------------
 
-$atributos ["id"] = $esteCampo;
-
-$atributos ["tabIndex"] = $tab ++;
-
-$atributos ["seleccion"] =0; // 9
-
-$atributos ["evento"] = 2;
-
-$atributos ["limitar"] = false;
-
-$atributos ["tamanno"] = 0;
-
-$atributos ["estilo"] = "jqueryui";
-
-$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
-
-$atributos ["cadena_sql"] = $this->sql->cadena_sql ( "buscarPaisesConocidos" );
-
-$atributos ["baseDatos"] = "estructura";
-
-echo $this->miFormulario->campoCuadroLista ( $atributos );
-
-unset ( $atributos );
+	$esteCampo = "seleccion";
+	$atributos ["id"] = $esteCampo;
+	$atributos ["tabIndex"] = $tab ++;
+	$atributos ["seleccion"] =0; // 9
+	$atributos ["evento"] = 2;
+	$atributos ["limitar"] = false;
+	$atributos ["tamanno"] = 0;
+	$atributos ["estilo"] = "jqueryui";
+	$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
+	$atributos ["cadena_sql"] = $this->sql->cadena_sql ( "buscarPaisesConocidos" );
+	$atributos ["baseDatos"] = "estructura";
+	echo $this->miFormulario->campoCuadroLista ( $atributos );
+	unset ( $atributos );
+	// -------------Fin Control Lista Desplegable-----------------------
 
 
 2.Control Cuadro Texto : 
 
  
-//-------------Control cuadroTexto--------------------------------
+	//-------------Control cuadroTexto--------------------------------
 
-$esteCampo = "resultado";
+	$esteCampo = "resultado";
+	$atributos["id"]=$esteCampo;
+	$atributos["tabIndex"]=$tab++;
+	$atributos["obligatorio"]=false;
+	$atributos["etiqueta"]=$this->lenguaje->getCadena($esteCampo);
+	$atributos["columnas"]=40;
+	$atributos["filas"]=7;
+	$atributos["estilo"]="jqueryui";
+	echo $this->miFormulario->campoTextArea($atributos);
+	unset($atributos);
 
-$atributos["id"]=$esteCampo;
-
-$atributos["tabIndex"]=$tab++;
-
-$atributos["obligatorio"]=false;
-
-$atributos["etiqueta"]=$this->lenguaje->getCadena($esteCampo);
-
-$atributos["columnas"]=40;
-
-$atributos["filas"]=7;
-
-$atributos["estilo"]="jqueryui";
-
-echo $this->miFormulario->campoTextArea($atributos);
-
-unset($atributos);
-
+	//-------------Fin Control cuadroTexto--------------------------------
 
 Los controles se visualizarían de la siguiente manera en el formulario : 
 
@@ -293,10 +276,9 @@ El id de cada uno de los eventos son los siguientes :
 
 Inicialmente queremos que al ingresar a nuestro formulario  no se puedan manipular  controles 'seleccion' y 'resultado', lo cual se logra agregándole  el atributo 'disable' esto lo haremos dentro de archivo 'ready.php' en donde registramos nuestro eventos y sera de la siguiente manera :
 
-$('#seleccion').attr('disabled','');
+	$('#seleccion').attr('disabled','');
 
-
-$('#resultado').attr('disabled',''); 
+	$('#resultado').attr('disabled',''); 
 
 
 El principal evento en en el tercer ejemplo sera el asociado a control 'personaje', luego que este es que desencadenara los próximos eventos, antes de esto crearemos las funciones que se elaboraran dentro del archivo 'MiScriptAjax.php', que son las que se accionaran al ejecutar cualquier tipo de evento al que lo asociemos. 
@@ -305,17 +287,17 @@ La primera función a la que nos referiremos sera al de ejemplo numero dos, la c
 
 
 
-function modificar(elem, request, response){
+	function modificar(elem, request, response){
 
-	<?php
+		<?php
 
-	$valor = "pais";
+		$valor = "pais";
 
-	$cadenaFinal = $cadenaACodificar . "&funcion=" . $valor;
+		$cadenaFinal = $cadenaACodificar . "&funcion=" . $valor;
 
-	$enlace = $this->miConfigurador->getVariableConfiguracion ( "enlace" );
+		$enlace = $this->miConfigurador->getVariableConfiguracion ( "enlace" );
 
-	$estaUrl = $url . $this->miConfigurador->fabricaConexiones->crypto->codificar_url ( $cadenaFinal, $enlace );
+		$estaUrl = $url . 	$this->miConfigurador->fabricaConexiones->crypto->codificar_url ( 	$cadenaFinal, $enlace );
 
 	?>
 
