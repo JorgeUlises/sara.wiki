@@ -56,8 +56,8 @@ Para este ejemplo se utilizará el evento "onchange", el cual ejecutará una acc
 Una de las formas para asociar un evento a un control es utilizando el "id" del control,
 como se presenta a continuación:
 
-$("#[id]").[Evento asociado](function() {
-		[Acción que se lanzara cuando se accione en Evento asociado]
+$("#id").Evento asociado(function() {
+		Acción que se lanzara cuando se accione en Evento asociado
 		});>
 
 
