@@ -11,13 +11,13 @@ A continuación se presentan los requisitos para iniciar :
 1. Tener una correcta instalación de framework SARA.
 2. Tener un formulario con tres tipos de controles para ejecutar los ejemplos.
 
-EJEMPLO 1:
+# EJEMPLO 1:
 
 En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio sobre el control, se presenta un mensaje, el control es un cuadro texto.
 
-1. Creando el formulario
+## 1. Creando el formulario
 
-2. Creando un control cuadro de texto en Sara.
+## 2. Creando un control cuadro de texto en Sara.
 
 código fuente del control:
 
@@ -47,7 +47,7 @@ Este campo se observaría en la pagina de la siguiente manera:
 image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg
 
 
-3. Declarando el evento
+## 3. Declarando el evento
 
 La declaración del evento se realiza en el archivo: 
 
@@ -79,7 +79,7 @@ Donde:
 image:: https://www.dropbox.com/s/5f22adgpphq6h7m/Evento.jpeg [Mi Primer Evento]
 
 
-EJEMPLO 2:
+# EJEMPLO 2:
 
 En el siguiente ejemplo en vez crear una ventana de alerta afectaremos los atributos de otro control a partir de un evento aplicado a un control.
 
@@ -119,14 +119,16 @@ image:: https://www.dropbox.com/s/lurfq2rwlhi16gb/Tablabase.jpg [Tabla Personaje
 
 Nuestro primer campo tiene como Id : 'personajes' y el segundo como 'resultado', los pasos seguir son : 
 
-1. Crear un archivo php, en este caso se llama 'MiScriptAjax.php', que incluye el siguiente código :  
+1. Crear un archivo php, en este caso se llama 'MiScriptAjax.php'.
 
-<?php
-$valor = "evento";
-$cadenaFinal = $cadenaACodificar . "&funcion=" . $valor;
-$enlace = $this->miConfigurador->getVariableConfiguracion ( "enlace" );
-$estaUrl = $url . $this->miConfigurador->fabricaConexiones->crypto->codificar_url ( $cadenaFinal, $enlace );
-?>
+Código fuente:
+
+	<?php
+	$valor = "evento";
+	$cadenaFinal = $cadenaACodificar . "&funcion=" . $valor;
+	$enlace = $this->miConfigurador->getVariableConfiguracion ( "enlace" );
+	estaUrl=$url.$this->miConfigurador->fabricaConexiones->crypto->codificar_url($cadenaFinal,$enlace );
+	?>
 
 Y dentro de las sentencias <"script"> y <"/script"> el siguiente código :
 
@@ -220,7 +222,7 @@ En este Caso Ingresamos el nombre de un personaje que no esta en la base de dato
 image:: https://www.dropbox.com/s/dg1xsciv5cuhj2l/Ejemplo2.5.png [Ejemplo 2]
 
 
-EJEMPLO 3:
+# EJEMPLO 3:
 
 El tercer ejemplo que vamos a elaborar sera de mayor complejidad, luego que en este se encadenaran diversos eventos, que modificaran el estado de tres controles; el primer control sera el mismo del primer ejemplo el cual recibirá el nombre del personaje, el segundo control sera uno que permita seleccionar y por ultimo el tercero será control de cuadro texto en el que se visualiza una información.
 
