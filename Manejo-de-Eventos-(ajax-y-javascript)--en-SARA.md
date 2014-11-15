@@ -19,23 +19,23 @@ En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio
 
 2. Creando un control cuadro de texto en Sara.
 
-   //-------------Control CuadroTexto-----------------------
-   <?php
-   $esteCampo = "personaje";
-   $atributos ["id"] = $esteCampo;
-   $atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
-   $atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );
-   $atributos ["tabIndex"] = $tab ++;
-   $atributos ["obligatorio"] = true;
-   $atributos ["tamanno"] = "";
-   $atributos ["tipo"] = "";
-   $atributos ["estilo"] = "jqueryui";
-   $atributos ["columnas"] = "1";
-   $atributos ["validar"] = "required";
-   echo $this->miFormulario->campoCuadroTexto ( $atributos );
-  unset ( $atributos );
-  ?>
-//-------------Fin Control CuadroTexto-----------------------
+        >   //-------------Control CuadroTexto-----------------------
+>         <?php
+>    $esteCampo = "personaje";
+>    $atributos ["id"] = $esteCampo;
+>    $atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
+>    $atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );
+>    $atributos ["tabIndex"] = $tab ++;
+>    $atributos ["obligatorio"] = true;
+>    $atributos ["tamanno"] = "";
+>    $atributos ["tipo"] = "";
+>    $atributos ["estilo"] = "jqueryui";
+>    $atributos ["columnas"] = "1";
+>    $atributos ["validar"] = "required";
+>    echo $this->miFormulario->campoCuadroTexto ( $atributos );
+>   unset ( $atributos );
+>   ?>
+> //-------------Fin Control CuadroTexto-----------------------
 
 Para este caso el "id" del control es "personaje".
 
