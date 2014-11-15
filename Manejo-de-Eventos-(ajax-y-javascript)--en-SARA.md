@@ -60,8 +60,9 @@ image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg
 
 La declaración del evento se realiza en el archivo: 
 
-	`nombreBloque/script/ready.php;  //donde nombre bloque es el bloque en el que se`
-                                `//se está trabajando;`
+	`nombreBloque/script/ready.php;`
+
+Donde nombre bloque es el bloque en el que se está trabajando;
 
 Para este ejemplo se utilizará el evento "onchange", el cual ejecutará una acción cuando se realice un "cambio" de estado en el control, que para este ejemplo el cambio de estado es la inserción de caracteres en el campo de texto. 
 
