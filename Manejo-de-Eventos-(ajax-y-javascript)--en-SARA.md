@@ -19,35 +19,26 @@ En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio
 
 2. Creando un control cuadro de texto en Sara.
 
-	`//-------------Control CuadroTexto-----------------------`
+código fuente del control:
 
-	`$esteCampo = "personaje";`
+	//-------------Control CuadroTexto-----------------------
 
-  	`$atributos ["id"] = $esteCampo;`
+	$esteCampo = "personaje";
+  	$atributos ["id"] = $esteCampo;
+	$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
+	$atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );
+	$atributos ["tabIndex"] = $tab ++;
+	$atributos ["obligatorio"] = true;
+	$atributos ["tamanno"] = "";
+	$atributos ["tipo"] = "";
+	$atributos ["estilo"] = "jqueryui";
+	$atributos ["columnas"] = "1";
+	$atributos ["validar"] = "required";
+	echo $this->miFormulario->campoCuadroTexto ( $atributos );
+	unset ( $atributos );
 
-	`$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );`
+	//-------------Fin Control CuadroTexto-----------------------
 
-	`$atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );`
-
-	`$atributos ["tabIndex"] = $tab ++;`
-
-	`$atributos ["obligatorio"] = true;`
-
-	`$atributos ["tamanno"] = "";`
-
-	`$atributos ["tipo"] = "";`
-
-	`$atributos ["estilo"] = "jqueryui";`
-
-	`$atributos ["columnas"] = "1";`
-
-	`$atributos ["validar"] = "required";`
-	`echo $this->miFormulario->campoCuadroTexto ( $atributos );`
-
-	`unset ( $atributos );`
-
-
-	`//-------------Fin Control CuadroTexto-----------------------`
 
 Para este caso el "id" del control es "personaje".
 
@@ -60,7 +51,7 @@ image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg
 
 La declaración del evento se realiza en el archivo: 
 
-	`nombreBloque/script/ready.php;`
+	nombreBloque/script/ready.php;
 
 Donde nombre bloque es el bloque en el que se está trabajando;
 
@@ -94,31 +85,31 @@ En el siguiente ejemplo en vez crear una ventana de alerta afectaremos los atrib
 
 En este caso se planteara  dos controles,  agregaremos un Control cuadro texto vació y aplicaremos la edición este, que al modificar el primer campo haga una consulta de bases de datos y la respuesta de esta se visualice en el otro campo, el cual no esta habilitado la edición.
 
-El código del Control adicionaL es el siguiente:
+El código del Control adicional es el siguiente:
 
 
-//-------------Control cuadroTexto-------------------------------------
+	//-------------Control cuadroTexto-------------------------------------
 
-$esteCampo = "resultado";
-$atributos["id"] = $esteCampo;
-$atributos["etiqueta"] = $this->lenguaje->getCadena($esteCampo);
-$atributos["titulo"] = $this->lenguaje->getCadena($esteCampo . "Titulo");
-$atributos["tabIndex"] = $tab++;
-$atributos["obligatorio"] = false;
-$atributos["tamanno"] = "20";
-$atributos["tipo"] = "";
-$atributos["estilo"] = "jqueryui";
-$atributos["columnas"] = "1"; //El control ocupa 32% del tamaño del formulario
-$atributos["validar"] = "required";
-$atributos["categoria"] = "";
-$atributos["deshabilitado"] = true;
-echo $this->miFormulario->campoCuadroTexto($atributos);
-unset($atributos);
+	$esteCampo = "resultado";
+	$atributos["id"] = $esteCampo;
+	$atributos["etiqueta"] = $this->lenguaje->getCadena($esteCampo);
+	$atributos["titulo"] = $this->lenguaje->getCadena($esteCampo . "Titulo");
+	$atributos["tabIndex"] = $tab++;
+	$atributos["obligatorio"] = false;
+	$atributos["tamanno"] = "20";
+	$atributos["tipo"] = "";
+	$atributos["estilo"] = "jqueryui";
+	$atributos["columnas"] = "1"; //El control ocupa 32% del tamaño del formulario
+	$atributos["validar"] = "required";
+	$atributos["categoria"] = "";
+	$atributos["deshabilitado"] = true;
+	echo $this->miFormulario->campoCuadroTexto($atributos);
+	unset($atributos);
 
-//-------------Fin Control cuadroTexto-------------------------------------
+	//-------------Fin Control cuadroTexto-------------------------------------
 
 
-El formulario de visualizaría de la siguiente manera:
+El formulario se visualizaría de la siguiente manera:
 
 image:: https://www.dropbox.com/s/pshr99ooi24e2wy/Formulario2%2B.jpg [Formulario Segundo Ejemplo]
 
