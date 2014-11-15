@@ -19,23 +19,36 @@ En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio
 
 2. Creando un control cuadro de texto en Sara.
 
-        >   //-------------Control CuadroTexto-----------------------
->         <?php
->    $esteCampo = "personaje";
->    $atributos ["id"] = $esteCampo;
->    $atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
->    $atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );
->    $atributos ["tabIndex"] = $tab ++;
->    $atributos ["obligatorio"] = true;
->    $atributos ["tamanno"] = "";
->    $atributos ["tipo"] = "";
->    $atributos ["estilo"] = "jqueryui";
->    $atributos ["columnas"] = "1";
->    $atributos ["validar"] = "required";
->    echo $this->miFormulario->campoCuadroTexto ( $atributos );
->   unset ( $atributos );
->   ?>
-> //-------------Fin Control CuadroTexto-----------------------
+    `//-------------Control CuadroTexto-----------------------`
+
+    `$esteCampo = "personaje";`
+
+    `$atributos ["id"] = $esteCampo;`
+
+    `$atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );`
+
+    `$atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );`
+
+    `$atributos ["tabIndex"] = $tab ++;`
+
+    `$atributos ["obligatorio"] = true;`
+
+    `$atributos ["tamanno"] = "";`
+
+    `$atributos ["tipo"] = "";`
+
+    `$atributos ["estilo"] = "jqueryui";`
+
+    `$atributos ["columnas"] = "1";`
+
+    `$atributos ["validar"] = "required";`
+
+    `echo $this->miFormulario->campoCuadroTexto ( $atributos );`
+
+    `unset ( $atributos );`
+
+
+    `//-------------Fin Control CuadroTexto-----------------------`
 
 Para este caso el "id" del control es "personaje".
 
@@ -470,52 +483,4 @@ Lo correspondiente al 'procesarAjax.php' es la parte más compleja de este ejemp
 
 La estructuración del 'procesarAjax.php', parte del valor obtenido atravez de la variable '$funcion' que es enviada por 'MiScriptAjax.php', esta es la que permite una serie de consultas de base de datos en donde se definieron variables globales '$registro1' y '$registro2',las cuales son las que se retornan atravez de las funciones que son creadas las cuales dependiendo del valor de '&funcion' que es determinado por las funciones de 'MiScriptAjax.php' , las cuales a su vez son determinadas por los eventos asociados a cada control  nuestro caso seria :
 
-Evento Change -> Control Cuadro texto ('personaje')-> MiScriptAjax.php ( modificar())->&funcion='pais'-> procesarAjax.php (paispersonaje()) ->MiScriptAjax.php (modifica el control 'seleccion')
-
-Esto mismo ocurre con el control 'seleccion',esta en envia un valor '&funcion = descripcion' el cual modifica el control de 'resultado'.
-
-Los eventos registrados en el el 'ready.php' son los siguientes: 
-
-
-                 $("#personaje").change(function() {
-	         modificar();
-		 });
- 
-***change es un evento asociado al cambio de estado del control.
-
-**Opcionalmente podríamos utilizar  keypress que hace referencia al presionar una tecla, en nuestro caso por cada letra presionada se ejecutara el evento.
-
-
-$('#seleccion').attr('disabled','');
-
-
-$('#resultado').attr('disabled',''); 	
-
-
-*** Se le adicionan en comienzo el atributo 'disabled', mantiene bloqueado los controles 'seleccion' y 'resultado', mientras no ocurra un evento con el control personaje´.
-
-   $("#seleccion").change(function() {
-      seleccionar();
-      });
-**Change evento que se ejecuta al cambio de estado del control.
-
-
-En link del siguiente video se observara como ha sido el resultado de nuestro tercer ejemplo:
-
-[ Ejemplo # 3](https://vimeo.com/76655414)
-
-Es este video se muestra la diferencia entre usar los eventos keypress y change.Tambien se observa que por ejemplo los personaje 'carlos' y 'juan', al no estar registrados no permite visualizar ninguna información relacionadas con estos.
-
- En el siguiente link  se muestran  los tipos de eventos que se pueden asociar, para la utilización de estos eventos es necesario omitir el 'on' que antecede cada evento:
-
-[Definición y Listado de Eventos.](http://www.htmlquick.com/es/reference/events.html)
-
-
-
-
-
-
-
-
-
-
+Evento Change -> Control Cuadro texto 
