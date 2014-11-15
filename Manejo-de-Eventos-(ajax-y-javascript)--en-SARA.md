@@ -1,205 +1,162 @@
-Los eventos son características determinadas que permite una acción sin necesidad de recargar una  pagina que esta en html, luego que este es muy estático.
+Los eventos son características determinadas que permite realizar una acción sin necesidad de recargar una página html.
 
 Los eventos generalmente en html son declarados de la siguiente manera:
 
 < id=ejemplo name=myejemplo type=text (evento)=(accion que desea ejecutar en ajax o javascript) >
 
-El manejo de estos eventos atravez de framework SARA  por medio de peticiones de ajax y javascript a continuación se mostraran los requisitos para comenzar :
+En el framework SARA se pueden realizar manejo de eventos por medio de peticiones de ajax y javascript. 
+
+A continuación se presentan los requisitos para iniciar :
 
 1. Tener una correcta instalación de framework SARA.
-2. Tener un formulario con tres tipos de controles para ejecutar el ejemplos.
+2. Tener un formulario con tres tipos de controles para ejecutar los ejemplos.
 
-En el primer ejemplo se elaborar un evento sencillo que consiste en que cualquier cambio sobre el control me muestre un mensaje, este lo vamos a elaborar en con Control cuadro texto el cual se enunciara de la siguiente manera en el formulario :
+EJEMPLO 1:
 
+En el primer ejemplo se ejecuta un evento sencillo, al realizar cualquier cambio sobre el control, se presenta un mensaje, el control es un cuadro texto.
 
+1. Creando el formulario
 
+2. Creando un control cuadro de texto en Sara.
 
-// //-------------Control CuadroTexto-----------------------
+//-------------Control CuadroTexto-----------------------
 
 $esteCampo = "personaje";
-
 $atributos ["id"] = $esteCampo;
-
 $atributos ["etiqueta"] = $this->lenguaje->getCadena ( $esteCampo );
-
 $atributos ["titulo"] = $this->lenguaje->getCadena ( $esteCampo . "Titulo" );
-
 $atributos ["tabIndex"] = $tab ++;
-
 $atributos ["obligatorio"] = true;
-
 $atributos ["tamanno"] = "";
-
 $atributos ["tipo"] = "";
-
 $atributos ["estilo"] = "jqueryui";
-
 $atributos ["columnas"] = "1";
-
 $atributos ["validar"] = "required";
-
 echo $this->miFormulario->campoCuadroTexto ( $atributos );
-
 unset ( $atributos );
 
+//-------------Fin Control CuadroTexto-----------------------
+
+Para este caso el "id" del control es "personaje".
 
 Este campo se observaría en la pagina de la siguiente manera: 
-
-
 
 image:: https://www.dropbox.com/s/jwj6c5i9l16npb0/Primera%20Evento.jpeg [Control Cuadro Texto]
 
 
+3. Declarando el evento
 
+La declaración del evento se realiza en el archivo: 
 
-Para la creación del evento nos ubicamos dentro de la carpeta script la cuan esta contenida en la carpeta principal del bloque, en esta encontraremos un archivo llamado ready.php en el cual registraremos nuestro evento. Nuestro primer evento esta asociado al  onchange, el cual lanzara un evento cuando halla un CAMBION de estado A a estado B, que en nuestro caso es la inserción de caracteres. 
+nombreBloque/script/ready.php;  //donde nombre bloque es el bloque en el que se
+                                //se está trabajando;
 
-El evento tiene que ir obligatoria mente asociado al nombre que le dimos al control  que en nuestro caso es el que colocamos en la linea :        $esteCampo = "personaje";
+Para este ejemplo se utilizará el evento "onchange", el cual ejecutará una acción cuando se realice un "cambio" de estado en el control, que para este ejemplo el cambio de estado es la inserción de caracteres en el campo de texto. 
 
+Una de las formas para asociar un evento a un control es utilizando el "id" del control, como se presenta a continuación:
 
-El evento se registrara en el archivo ready.php de la siguiente manera en general:
-
-	$("#<Nombre del control>").<Evento asociado>(function() {
-
+$("#<id>").<Evento asociado>(function() {
 		<Acción que se lanzara cuando se accione en Evento asociado>
-
 		});
-En nuestro ejemplo sera de la siguiente manera:
+
+
+Para el ejemplo:
 
 	$("#personaje").change(function() {
-
 		alert ("MI PRIMER EVENTO");
-
 		});
 
-El evento asociado sera Change  el cual accionara en nuestro caso la acción de mostrar una ventana de alerta, y lo anterior que estaría asociado al control cuadro texto llamado personajes.Se Observara de la siguiente manera: 
+Donde:
+- El id del control es "personaje",
+- El evento asociado al control es "change",
+- y la acción que se ejecuta cuando se realiza el evento sobre el control es "function()", que en este caso presenta un mensaje emergente mediante el comando "alert"
 
 image:: https://www.dropbox.com/s/5f22adgpphq6h7m/Evento.jpeg [Mi Primer Evento]
 
-En el siguiente ejemplo en vez crear una ventana de alerta afectaremos los atributos de otro control a partir de un evento aplicado a un control.
 
+EJEMPLO 2:
+
+En el siguiente ejemplo en vez crear una ventana de alerta afectaremos los atributos de otro control a partir de un evento aplicado a un control.
 
 En este caso se planteara  dos controles,  agregaremos un Control cuadro texto vació y aplicaremos la edición este, que al modificar el primer campo haga una consulta de bases de datos y la respuesta de esta se visualice en el otro campo, el cual no esta habilitado la edición.
 
-El código del Control Adiciona es el siguiente:
+El código del Control adicionaL es el siguiente:
 
 
 //-------------Control cuadroTexto-------------------------------------
 
 $esteCampo = "resultado";
-
 $atributos["id"] = $esteCampo;
-
 $atributos["etiqueta"] = $this->lenguaje->getCadena($esteCampo);
-
 $atributos["titulo"] = $this->lenguaje->getCadena($esteCampo . "Titulo");
-
 $atributos["tabIndex"] = $tab++;
-
 $atributos["obligatorio"] = false;
-
 $atributos["tamanno"] = "20";
-
 $atributos["tipo"] = "";
-
 $atributos["estilo"] = "jqueryui";
-
 $atributos["columnas"] = "1"; //El control ocupa 32% del tamaño del formulario
-
 $atributos["validar"] = "required";
-
 $atributos["categoria"] = "";
-
 $atributos["deshabilitado"] = true;
-
 echo $this->miFormulario->campoCuadroTexto($atributos);
-
 unset($atributos);
 
+//-------------Fin Control cuadroTexto-------------------------------------
 
 
 El formulario de visualizaría de la siguiente manera:
 
-
 image:: https://www.dropbox.com/s/pshr99ooi24e2wy/Formulario2%2B.jpg [Formulario Segundo Ejemplo]
 
-
-El siguiente paso es haber registrado correctamente una base de datos  en el  framework de SARA la cual en nuestro caso  contendrá una tabla llamada 'personajes' y sera de esta forma :
+El siguiente paso es haber registrado correctamente una base de datos  en el  framework de SARA la cual en nuestro caso  contendrá una tabla llamada 'personajes' y sera de esta forma:
 
 image:: https://www.dropbox.com/s/lurfq2rwlhi16gb/Tablabase.jpg [Tabla Personajes]
 
 Nuestro primer campo tiene como Id : 'personajes' y el segundo como 'resultado', los pasos seguir son : 
 
-1. Crear un archivo php, que nombraremos en nuestro caso lo llamaremos 'MiScriptAjax.php', en el contendrá el siguiente codigo :  
+1. Crear un archivo php, en este caso se llama 'MiScriptAjax.php', que incluye el siguiente código :  
 
 <?php
-
 $valor = "evento";
-
 $cadenaFinal = $cadenaACodificar . "&funcion=" . $valor;
-
 $enlace = $this->miConfigurador->getVariableConfiguracion ( "enlace" );
-
 $estaUrl = $url . $this->miConfigurador->fabricaConexiones->crypto->codificar_url ( $cadenaFinal, $enlace );
-
 ?>
 
-Y dentro de las sentecias <"script"> y <"/script"> el siguiente código :
+Y dentro de las sentencias <"script"> y <"/script"> el siguiente código :
 
 
 function modificar(elem, request, response){
-
-	$.ajax({
-		
+	$.ajax({		
                 url: "<?php echo $estaUrl?>",
-		
-                dataType: "json",
-	
-                data: {
-		
-                	personaje:	$("#personaje").val()		
-		
-                },
+		dataType: "json",
+	        data: {
+		     	personaje:	$("#personaje").val()
+                       },
  
 		success: function(data) { 
-			
 			if(data[0]!="Personaje no Valido"){
-
 				$("#resultado").val(data[0].identificacion);
-
 				}else{
-
 					$("#resultado").val(data[0]);
-
 					}
- 
-		}
-		
-			 
+		}					 
 	});
-
 };
 
-La primera parte del código hace referencia a la configuración de las variables de la url por la cual enviaremos mas adelante los parámetros, y la segunda parte es la correspondiente a la función que va hacer el envió de los parámetros y obtención, la cual ejecutara  el evento de cambio del estado de  control 'personajes'. Nuestra función se le asigno el nombre  'modificar'.
+La primera parte del código hace referencia a la configuración de las variables de la url por la cual se enviarán mas adelante los parámetros, y la segunda parte es la correspondiente a la función que va hacer el envió de los parámetros y obtención, la cual ejecutara el evento de cambio del estado de  control 'personajes'. A la función se le asigno el nombre 'modificar'.
 
 2. Se registrara en el archivo ready.php el evento que ejecutara la función anterior, a diferencia del ejemplo anterior agregaremos la definición de la función que se ejecutara con el evento, el código es el siguiente: 
-
-
-
 	
 	$("#personaje").change(function() {
-
-
         alert("Evento Ejecutado");
 
 	modificar();
-
 		});
 
 El mensaje de alerta permite verificar que se esta ejecutando el evento.
 
-3.El archivo procesarAjax.php esta ubicado dentro de la carpeta funcion del bloque, este tiene como función  procesar las peticiones ajax, en nuestro  ejemplo esta sera la que me permita hacer la consulta de base de datos sobre la tabla
-'personajes'. El archivo 'MiScriptAjax.php' enviara los parámetros por medio de tipo de dato Json atravez  URL, también se esta capturando el contenido del control 'personaje', que permitirá hacer la consulta de base de Datos, esto ocurre en la lineas de código: 
+3.El archivo procesarAjax.php esta ubicado dentro de la carpeta funcion del bloque, este tiene como función  procesar las peticiones ajax, en nuestro  ejemplo esta sera la que me permita hacer la consulta de base de datos sobre la tabla 'personajes'. El archivo 'MiScriptAjax.php' enviará los parámetros por medio de tipo de dato Json a través de URL, también se esta capturando el contenido del control 'personaje', que permitirá hacer la consulta de base de Datos, esto ocurre en la lineas de código: 
 
               $.ajax({
 		url: "<?php echo $estaUrl?>",
@@ -209,58 +166,39 @@ El mensaje de alerta permite verificar que se esta ejecutando el evento.
 		}
 
 		
-Luego de esto es enviado atravez de la URL y es enviado al archivo procesarAjax.php que contiene en siguiente codigo :
+Luego de esto es enviado a través de la URL y es enviado al archivo procesarAjax.php que contiene en siguiente codigo :
 
 <?php
-
 $conexion = "estructura";
-
 $esteRecursoDB = $this->miConfigurador->fabricaConexiones->getRecursoDB($conexion);
 
 $cadena_sql = $this->sql->cadena_sql("buscarIdentificacion", $_REQUEST['personaje']);
-
 $registro = $esteRecursoDB->ejecutarAcceso($cadena_sql, "busqueda");
 
-
-
 if ($registro){
-
 	$respuesta=json_encode($registro);
-
 	echo $respuesta;
-	
 }else{
-
 	$registro[0]="Personaje no Valido";
-
 	$respuesta=json_encode($registro);
-
-
 	echo $respuesta;
-
 }
-
 ?>
 
 
-En la primera parte del código se declaran los parámetros de conexión  a la base de datos, obtiene y ejecuta la cadena sql con la cual pretendemos hacer la consulta. En la segunda parte se crea un condicional de acuerdo al resultado de la base de datos representándola en el tipo de dato json  (json_encode). 
+En la primera parte del código se declaran los parámetros de conexión  a la base de datos, obtiene y ejecuta la cadena sql de la consulta. En la segunda parte se crea un condicional de acuerdo al resultado de la base de datos representándola en el tipo de dato json  (json_encode). 
 
 El resultados del archivo 'procesarAjax.php' son enviados y capturados de nuevo por el archivo 'MiScriptAjax.php' que se da por medio del código:  
 
-success: function(data) { 
-			
+success: function(data) { 			
 			if(data[0]!="Personaje no Valido"){
 				$("#resultado").val(data[0].identificacion);
-				}else{
+			    }else{
+				$("#resultado").val(data[0]);
+		                 } 
+	                }
 
-					$("#resultado").val(data[0]);
-		} 
-
-	}
-
-}
-
-El cual en primera instancia atravez success permite capturar los datos enviados que en nuestro caso los capturo con el nombre de data, luego  permitiendo modificar en valor o contenido del Control resultado enviando el resultado a este atravez de: 
+El cual en primera instancia a través success permite capturar los datos enviados que en nuestro caso los capturo con el nombre de data, luego  permitiendo modificar el contenido del control resultado enviando el resultado a este a través de: 
 
 $("#resultado").val(data[0]);
 
@@ -276,6 +214,8 @@ En este Caso Ingresamos el nombre de un personaje que no esta en la base de dato
 
 image:: https://www.dropbox.com/s/dg1xsciv5cuhj2l/Ejemplo2.5.png [Ejemplo 2]
 
+
+EJEMPLO 3:
 
 El tercer ejemplo que vamos a elaborar sera de mayor complejidad, luego que en este se encadenaran diversos eventos, que modificaran el estado de tres controles; el primer control sera el mismo del primer ejemplo el cual recibirá el nombre del personaje, el segundo control sera uno que permita seleccionar y por ultimo el tercero será control de cuadro texto en el que se visualiza una información.
 
