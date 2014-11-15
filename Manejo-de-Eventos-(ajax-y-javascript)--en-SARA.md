@@ -133,32 +133,29 @@ Código fuente:
 Y dentro de las sentencias <"script"> y <"/script"> el siguiente código :
 
 
-function modificar(elem, request, response){
-	$.ajax({		
-                url: "<?php echo $estaUrl?>",
+	function modificar(elem, request, response){
+	  $.ajax({
+		url: "<?php echo $estaUrl?>",
 		dataType: "json",
-	        data: {
-		     	personaje:	$("#personaje").val()
-                       },
+		data: {	personaje:$("#personaje").val()},
  
 		success: function(data) { 
 			if(data[0]!="Personaje no Valido"){
 				$("#resultado").val(data[0].identificacion);
-				}else{
-					$("#resultado").val(data[0]);
-					}
+			}else	{
+				$("#resultado").val(data[0]);
+				}	
 		}					 
-	});
-};
+	   });
+	};
 
 La primera parte del código hace referencia a la configuración de las variables de la url por la cual se enviarán mas adelante los parámetros, y la segunda parte es la correspondiente a la función que va hacer el envió de los parámetros y obtención, la cual ejecutara el evento de cambio del estado de  control 'personajes'. A la función se le asigno el nombre 'modificar'.
 
 2. Se registrara en el archivo ready.php el evento que ejecutara la función anterior, a diferencia del ejemplo anterior agregaremos la definición de la función que se ejecutara con el evento, el código es el siguiente: 
 	
 	$("#personaje").change(function() {
-        alert("Evento Ejecutado");
-
-	modificar();
+			alert("Evento Ejecutado");
+			modificar();
 		});
 
 El mensaje de alerta permite verificar que se esta ejecutando el evento.
