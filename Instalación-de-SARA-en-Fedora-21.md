@@ -1,12 +1,12 @@
-Instalación
+Dependencias
 
-Para instalar correctamente se tienen los comandos
+Para instalar correctamente se tienen los comandos:
 >```bash
-# yum install -y postgresql postgresql-devel postgresql-server pgadmin3
+# yum install -y postgresql postgresql-devel postgresql-server httpd php php-pgsql
 # vi /var/lib/pgsql/data/pg_hba.conf
 ```
-
 Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer por md5 y ident por trust de la manera:
+            
 
 >```bash
 ># TYPE  DATABASE        USER            ADDRESS                 METHOD
@@ -24,4 +24,5 @@ Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer
 >#host    replication     postgres        ::1/128                 ident
 ``` 
 
-
+systemctl start httpd.service
+systemctl enable postgresql.service 
