@@ -5,7 +5,9 @@ Para instalar correctamente se tienen los comandos
 # yum install -y postgresql postgresql-devel postgresql-server pgadmin3
 # vi /var/lib/pgsql/data/pg_hba.conf
 ```
+
 Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer por md5 y ident por trust de la manera:
+
 >```bash
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
 
@@ -20,5 +22,6 @@ host    all             all             ::1/128                 trust
 #local   replication     postgres                                peer
 #host    replication     postgres        127.0.0.1/32            ident
 #host    replication     postgres        ::1/128                 ident
-
 ``` 
+
+
