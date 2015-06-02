@@ -1,4 +1,4 @@
-# Wiki del proyecto Géminis
+# Wiki del proyecto SARA
 
 Géminis es el nombre del código base del proyecto del Sistema de Gestión Académica en la Universidad Distrital Francisco José de Caldas, el cual tiene como objetivo: Soportar los procesos académico-administrativos de entidades relacionadas con el dominio de la prestación de servicios educativos.
 
