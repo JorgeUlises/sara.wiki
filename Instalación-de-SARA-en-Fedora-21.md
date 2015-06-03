@@ -5,8 +5,9 @@ Para instalar correctamente se tienen los comandos:
 # yum install -y postgresql postgresql-devel postgresql-server httpd php php-pgsql
 # vi /var/lib/pgsql/data/pg_hba.conf
 ```
+
 Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer por md5 y ident por trust de la manera:
-            
+
 
 >```bash
 ># TYPE  DATABASE        USER            ADDRESS                 METHOD
