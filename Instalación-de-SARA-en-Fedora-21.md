@@ -24,8 +24,25 @@ Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer
 >#host    replication     postgres        ::1/128                 ident
 ``` 
 
-<!-- Se programa el inicio autom -->
+Se programa el inicio automático con el sistema de los servicios instalados:
 
-    systemctl start httpd.service
-    
-    systemctl enable postgresql.service 
+    # systemctl enable httpd.service
+    # systemctl enable postgresql.service 
+
+Una vez todo está corriendo, se procede a configurar la instancia de postgresql e iniciar los servicios:
+
+    # postgresql-setup initdb
+    # systemctl start postgresql.service 
+    # systemctl start httpd.service
+
+Para configurar la base de datos en postgresql se puede proceder:
+
+    # su postgres
+    $ createdb base_datos
+    $ psql
+    > CREATE USER nombre_usuario WITH PASSWORD 'contraseña';
+    > CREATE DATABASE sara WITH OWNER = nombre_usuario ENCODING = 'UTF8' TABLESPACE = pg_default CONNECTION LIMIT = -1;
+
+En este punto ya queda configurado todo el sistema para instalar sara.
+Buena suerte.
+
