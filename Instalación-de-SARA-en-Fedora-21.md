@@ -24,6 +24,8 @@ Se necesita que se cambien las palabras en el archivo pg_hba.conf cambiando peer
 >#host    replication     postgres        ::1/128                 ident
 ``` 
 
+<!-- Se programa el inicio autom -->
+
     systemctl start httpd.service
     
     systemctl enable postgresql.service 
