@@ -1,6 +1,6 @@
 # ¿Cómo trabaja SARA?
 ## Estructura del framework SARA
-![](images/bloques.jpg?raw=true)
+![Bloques](Bloques.jpg?raw=true)
 
 ## Elementos existentes en el framework SARA
-![](images/bloques.jpg?raw=true)
+![Division](Division.jpg?raw=true)
