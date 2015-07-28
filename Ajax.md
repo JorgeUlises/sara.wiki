@@ -29,7 +29,8 @@ El atributo **url** que espera dicha función, corresponde a un enlace estándar
 Conjunto de funciones que procesan la petición Ajax. Debe retornar un string con el formato requerido por la respuesta ajax ( text, html, xml, json, jsonp, o script).
 
 ## bloque.php
-En el archivo bloque.php asegurarse que se toman las variables que vienen por ajax. Desde la versión 1.0.0.1 esto se incluye en el bloqueBase, sin embargo n vesiones anteriores debe colocarse.
+En el archivo bloque.php asegurarse que se toman las variables que vienen por ajax. 
+Desde la versión 1.0.0.1 esto se incluye en el bloqueBase, sin embargo en vesiones anteriores debe colocarse.
 
 ```php
 

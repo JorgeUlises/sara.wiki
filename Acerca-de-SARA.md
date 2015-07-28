@@ -37,8 +37,8 @@ Libre.
 
 Aspectos de seguridad
 -----------------------------------
-Se recomienda que el acceso a las carpetas de SARA dea deshabilitado
-dede la configuración del servidor web.
+Se recomienda que el acceso a las carpetas de SARA sea deshabilitado
+desde la configuración del servidor web.
 
 Derechos de Autor
 ------------------
