@@ -7,4 +7,4 @@
 
 
 > Puede encontrarse el fuente en:
-[ODG IMÁGENES](Bloques.odg)
+[Diagramas en ODG](Bloques.odg)
