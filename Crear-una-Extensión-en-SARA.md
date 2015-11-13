@@ -1,5 +1,6 @@
 En este artículo se realiza una serie de pasos de como se genera la extensión menuSARA y como se instala en el framework.
 1) El paquete debe estar comprimido en .tar.gz y dentro de este se debe encontrar:
+```bash
 |-- menuSARA
     |-- composer.json
     |-- data
@@ -7,6 +8,7 @@ En este artículo se realiza una serie de pasos de como se genera la extensión 
     |-- INSTALL.TXT
     |-- LICENSE.TXT
     `-- README.TXT
+```
 
 Como se aprecia, se tiene un directorio que debe ser único con el nombre de la extensión.
 
