@@ -12,6 +12,7 @@ Como se aprecia, se tiene un directorio que debe ser único con el nombre de la 
 
 - El archivo "composer.json" contiene una información breve sobre la extensión (se basa en el esquema Composer https://getcomposer.org/doc/04-schema.md):
 
+```json
 {
 	"name" : "jorgeulises/menuSARA",
 	"description": "This is a very cool package!",
@@ -28,6 +29,7 @@ Como se aprecia, se tiene un directorio que debe ser único con el nombre de la 
 		}
 	]
 }
+```
 
 - En el directorio "data" se encuentran todos los archivos necesario para la instalación, bien sea recursos como imágenes, plugins, bloques, documentación y demás.
 
