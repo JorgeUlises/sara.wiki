@@ -18,7 +18,7 @@ Como se aprecia, se tiene un directorio que debe ser único con el nombre de la 
 ```json
 {
 	"name" : "jorgeulises/menuSARA",
-	"description": "This is a very cool package!",
+	"description": "¡Esta es una gran extensión!",
 	"type": "extension",
 	"keywords": ["menu", "perfil", "rol"],
 	"license": "(LGPL-2.1 or GPL-3.0+)",
