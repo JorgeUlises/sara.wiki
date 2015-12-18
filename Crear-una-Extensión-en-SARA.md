@@ -6,9 +6,9 @@ En este artículo se realiza una serie de pasos de como se genera la extensión 
     |-- composer.json
     |-- data
     |-- Extension.php
-    |-- INSTALL.TXT
-    |-- LICENSE.TXT
-    `-- README.TXT
+    |-- INSTALL.md
+    |-- LICENSE.md
+    `-- README.md
 ```
 
 Como se aprecia, se tiene un directorio que debe ser único con el nombre de la extensión.
@@ -38,10 +38,10 @@ Como se aprecia, se tiene un directorio que debe ser único con el nombre de la 
 
 * En el archivo "Extension.php" se alojan las instrucciones en lenguaje PHP para la instalación del paquete, parches al core, creación, copia y eliminación de archivos.
 
-* En el fichero "INSTALL.TXT" opcionalmente se situa información de cómo se instala la extensión al requerir cosas especiales como dependencias en el sistema operativo y demás.
+* En el fichero "INSTALL.md" opcionalmente se situa información de cómo se instala la extensión al requerir cosas especiales como dependencias en el sistema operativo y demás.
 
-* En el fichero "LICENSE.TXT" el texto de la licencia.
+* En el fichero "LICENSE.md" el texto de la licencia.
 
-* En el fichero "README.TXT" información útil para la persona que aquiere la extensión.
+* En el fichero "README.md" información útil para la persona que aquiere la extensión.
 
 2. Se crea la opción de Instalación del paquete en el módulo "development/plugin" que está en los bloques de SARA.
